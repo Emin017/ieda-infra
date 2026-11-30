@@ -19,7 +19,7 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Flake check
         run: NIXPKGS_ALLOW_UNFREE=1 nix flake check --impure # we only check on x86_64-linux, the iEDA build is not supported on darwin.
 
@@ -31,7 +31,7 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Build iEDA
         run: nix build -L '.#iedaUnstable' --accept-flake-config
       - name: Build iEDA RPM Bundle
@@ -57,7 +57,7 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Build Yosys with Slang
         run: nix build -L '.#yosysWithSlang' --accept-flake-config
       - name: Test Yosys with Slang
@@ -71,6 +71,6 @@ jobs:
         os: [ ubuntu-latest ]
     steps:
       - uses: actions/checkout@v7
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v32
       - name: Build Dreamplace
         run: NIXPKGS_ALLOW_UNFREE=1 nix build -L '.#dreamplace' --accept-flake-config --impure
